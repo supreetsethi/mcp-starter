@@ -1,4 +1,4 @@
-# MCP E-Commerce Demo
+# mcp-starter
 
 A learning project I built to understand how MCP (Model Context Protocol) works. It connects a local LLM to a product database through MCP tools.
 
