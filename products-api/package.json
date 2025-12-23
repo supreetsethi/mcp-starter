@@ -1,0 +1,15 @@
+{
+  "name": "products-api",
+  "version": "1.0.0",
+  "description": "E-Commerce Products REST API",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  }
+}

@@ -1,0 +1,13 @@
+{
+    "name": "mcp-products-server",
+    "version": "1.0.0",
+    "description": "MCP Server for E-Commerce Products API",
+    "main": "src/index.js",
+    "type": "module",
+    "scripts": {
+        "start": "node src/index.js"
+    },
+    "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.0.0"
+    }
+}
