@@ -11,7 +11,7 @@ app.use(express.json());
 
 // Request logging middleware
 app.use((req, res, next) => {
-    console.log(`📥 ${new Date().toISOString()} | ${req.method} ${req.url}`);
+    console.log(`${new Date().toISOString()} | ${req.method} ${req.url}`);
     next();
 });
 
@@ -30,7 +30,7 @@ app.get('/health', (req, res) => {
 // Root endpoint with API documentation
 app.get('/', (req, res) => {
     res.json({
-        service: '🛒 E-Commerce Products API',
+        service: 'E-Commerce Products API',
         version: '1.0.0',
         endpoints: {
             'GET /api/products': 'List all products (supports filtering)',
@@ -63,18 +63,15 @@ app.use((req, res) => {
 // Start server
 app.listen(PORT, () => {
     console.log(`
-╔════════════════════════════════════════════════════╗
-║                                                    ║
-║   🛒 E-Commerce Products API                       ║
-║                                                    ║
-║   Server running on: http://localhost:${PORT}         ║
-║                                                    ║
-║   Endpoints:                                       ║
-║   • GET /api/products        - List products       ║
-║   • GET /api/products/:id    - Get by ID           ║
-║   • GET /api/products/search - Search products     ║
-║   • GET /api/products/categories - Categories      ║
-║                                                    ║
-╚════════════════════════════════════════════════════╝
+============================================================
+  E-Commerce Products API
+  Server running on: http://localhost:${PORT}
+  
+  Endpoints:
+  - GET /api/products        - List products
+  - GET /api/products/:id    - Get by ID
+  - GET /api/products/search - Search products
+  - GET /api/products/categories - Categories
+============================================================
   `);
 });

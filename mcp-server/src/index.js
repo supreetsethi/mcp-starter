@@ -41,13 +41,13 @@ async function callProductsAPI(endpoint) {
  */
 function formatProduct(product) {
     return `
-📦 ${product.name}
+${product.name}
    ID: ${product.id}
    Category: ${product.category} > ${product.subcategory}
    Brand: ${product.brand}
-   Price: ₹${product.price.toLocaleString('en-IN')}
+   Price: Rs.${product.price.toLocaleString('en-IN')}
    Stock: ${product.stock} units
-   Rating: ${'⭐'.repeat(Math.round(product.rating))} (${product.rating})
+   Rating: ${product.rating}/5
    Description: ${product.description}
   `.trim();
 }
@@ -193,7 +193,7 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const { name, arguments: args } = request.params;
 
-    console.error(`🔧 Tool called: ${name}`, args); // Log to stderr for debugging
+    console.error(`Tool called: ${name}`, args); // Log to stderr for debugging
 
     try {
         switch (name) {
@@ -258,7 +258,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
                     return { content: [{ type: 'text', text: `Error: ${result.error}` }] };
                 }
                 const formatted = result.data.map(cat =>
-                    `📁 ${cat.category}\n   └─ ${cat.subcategories.join(', ')}`
+                    `${cat.category}\n   - ${cat.subcategories.join(', ')}`
                 ).join('\n');
                 return {
                     content: [{
@@ -280,8 +280,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
                 }
 
                 const priceRange = maxPrice
-                    ? `₹${minPrice.toLocaleString('en-IN')} - ₹${maxPrice.toLocaleString('en-IN')}`
-                    : `above ₹${minPrice.toLocaleString('en-IN')}`;
+                    ? `Rs.${minPrice.toLocaleString('en-IN')} - Rs.${maxPrice.toLocaleString('en-IN')}`
+                    : `above Rs.${minPrice.toLocaleString('en-IN')}`;
 
                 return {
                     content: [{
@@ -300,7 +300,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
                         return { content: [{ type: 'text', text: `Error: ${result.error}` }] };
                     }
                     const p = result.data;
-                    const stockStatus = p.stock > 20 ? '✅ In Stock' : p.stock > 0 ? '⚠️ Low Stock' : '❌ Out of Stock';
+                    const stockStatus = p.stock > 20 ? 'In Stock' : p.stock > 0 ? 'Low Stock' : 'Out of Stock';
                     return {
                         content: [{
                             type: 'text',
@@ -317,7 +317,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
                     return {
                         content: [{
                             type: 'text',
-                            text: `⚠️ Low Stock Alert (${result.count} products):\n\n${formatProductsList(result.data)}`,
+                            text: `Low Stock Alert (${result.count} products):\n\n${formatProductsList(result.data)}`,
                         }],
                     };
                 }
@@ -356,7 +356,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 async function main() {
     const transport = new StdioServerTransport();
     await server.connect(transport);
-    console.error('🚀 MCP Products Server started and ready for connections');
+    console.error('MCP Products Server started and ready for connections');
 }
 
 main().catch((error) => {

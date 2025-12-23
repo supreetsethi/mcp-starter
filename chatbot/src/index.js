@@ -62,7 +62,7 @@ let availableTools = [];
  * Initialize the MCP Client and connect to the MCP Server
  */
 async function initializeMCPClient() {
-    console.log('🔌 Connecting to MCP Server...');
+    console.log('Connecting to MCP Server...');
 
     mcpClient = new Client({
         name: 'ecommerce-chatbot',
@@ -83,7 +83,7 @@ async function initializeMCPClient() {
     const toolsResponse = await mcpClient.listTools();
     availableTools = toolsResponse.tools;
 
-    console.log(`✅ Connected! Available tools: ${availableTools.map(t => t.name).join(', ')}\n`);
+    console.log(`Connected. Available tools: ${availableTools.map(t => t.name).join(', ')}\n`);
 }
 
 /**
@@ -104,7 +104,7 @@ function getOllamaTools() {
  * Execute an MCP tool call
  */
 async function executeMCPTool(toolName, args) {
-    console.log(`\n🔧 Calling MCP tool: ${toolName}`);
+    console.log(`\nCalling MCP tool: ${toolName}`);
     console.log(`   Arguments: ${JSON.stringify(args)}`);
 
     const result = await mcpClient.callTool({
@@ -139,7 +139,7 @@ Format prices in Indian Rupees (₹) with proper formatting.`,
     ];
 
     // First call to Ollama - may result in tool calls
-    console.log('\n🤔 Thinking...');
+    console.log('\nThinking...');
 
     let response = await ollama.chat({
         model: OLLAMA_MODEL,
@@ -166,9 +166,9 @@ Format prices in Indian Rupees (₹) with proper formatting.`,
                     content: toolResult,
                 });
 
-                console.log(`   ✅ Tool result received (${toolResult.length} chars)`);
+                console.log(`   Tool result received (${toolResult.length} chars)`);
             } catch (error) {
-                console.log(`   ❌ Tool error: ${error.message}`);
+                console.log(`   Tool error: ${error.message}`);
                 messages.push({
                     role: 'tool',
                     content: `Error: ${error.message}`,
@@ -199,24 +199,22 @@ async function startChat() {
     });
 
     console.log(`
-╔══════════════════════════════════════════════════════════════════╗
-║                                                                  ║
-║   🛒 E-Commerce Chatbot                                          ║
-║                                                                  ║
-║   I can help you:                                                ║
-║   • Browse products by category                                  ║
-║   • Search for specific products                                 ║
-║   • Find products in your budget                                 ║
-║   • Check product availability and stock                         ║
-║   • Get detailed product information                             ║
-║                                                                  ║
-║   Type 'exit' or 'quit' to end the conversation                  ║
-║                                                                  ║
-╚══════════════════════════════════════════════════════════════════╝
+============================================================
+  E-Commerce Chatbot
+============================================================
+  I can help you:
+  - Browse products by category
+  - Search for specific products
+  - Find products in your budget
+  - Check product availability and stock
+  - Get detailed product information
+
+  Type 'exit' or 'quit' to end the conversation
+============================================================
 `);
 
     const askQuestion = () => {
-        rl.question('\n👤 You: ', async (userInput) => {
+        rl.question('\nYou: ', async (userInput) => {
             const trimmedInput = userInput.trim();
 
             if (!trimmedInput) {
@@ -225,7 +223,7 @@ async function startChat() {
             }
 
             if (['exit', 'quit', 'bye', 'q'].includes(trimmedInput.toLowerCase())) {
-                console.log('\n👋 Goodbye! Happy shopping!\n');
+                console.log('\nGoodbye!\n');
                 await mcpClient.close();
                 rl.close();
                 process.exit(0);
@@ -243,9 +241,9 @@ async function startChat() {
                     chatHistory.shift();
                 }
 
-                console.log(`\n🤖 Assistant: ${response}`);
+                console.log(`\nAssistant: ${response}`);
             } catch (error) {
-                console.error(`\n❌ Error: ${error.message}`);
+                console.error(`\nError: ${error.message}`);
             }
 
             askQuestion();
@@ -260,30 +258,25 @@ async function startChat() {
  */
 async function main() {
     console.log(`
-┌──────────────────────────────────────────────────────────────────┐
-│                                                                  │
-│   🚀 Starting E-Commerce Chatbot with MCP                        │
-│                                                                  │
-│   Architecture:                                                  │
-│   ┌─────────┐    ┌────────────┐    ┌──────────────┐             │
-│   │ Chatbot │───▶│ MCP Server │───▶│ Products API │             │
-│   │ (Ollama)│◀───│ (Tools)    │◀───│ (Express)    │             │
-│   └─────────┘    └────────────┘    └──────────────┘             │
-│                                                                  │
-└──────────────────────────────────────────────────────────────────┘
+============================================================
+  Starting E-Commerce Chatbot with MCP
+  
+  Architecture:
+  Chatbot -> MCP Server -> Products API
+============================================================
 `);
 
     try {
         // Check if Ollama is running
-        console.log('🔍 Checking Ollama connection...');
+        console.log('Checking Ollama connection...');
         const models = await ollama.list();
         const hasModel = models.models.some(m => m.name.includes(OLLAMA_MODEL));
 
         if (!hasModel) {
-            console.log(`⚠️  Model '${OLLAMA_MODEL}' not found. Please run: ollama pull ${OLLAMA_MODEL}`);
+            console.log(`Model '${OLLAMA_MODEL}' not found. Please run: ollama pull ${OLLAMA_MODEL}`);
             process.exit(1);
         }
-        console.log(`✅ Ollama connected with model: ${OLLAMA_MODEL}`);
+        console.log(`Ollama connected with model: ${OLLAMA_MODEL}`);
 
         // Initialize MCP client
         await initializeMCPClient();
@@ -291,7 +284,7 @@ async function main() {
         // Start chat interface
         await startChat();
     } catch (error) {
-        console.error('❌ Startup error:', error.message);
+        console.error('Startup error:', error.message);
         console.error('\nMake sure:');
         console.error('  1. Ollama is running (ollama serve)');
         console.error('  2. Products API is running on port 3001');
